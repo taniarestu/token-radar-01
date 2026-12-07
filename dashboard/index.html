@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — protocols with no token yet</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <p class="eyebrow"><span class="dot"></span>MAKE.FUN &middot; TOKEN-RADAR-01 &middot; LIVE SCAN</p>
+    <h1>Token Launch Radar</h1>
+    <p class="lede">Every protocol that records no token yet, ranked by an implied
+    value computed from the snapshot itself. The watchlist is the floor, not the
+    ceiling: 302 more pre-token protocols sit below it.</p>
+    <p class="meta">Snapshot: <strong>14 Nov 2026</strong> &middot; Source: DefiLlama protocols
+    &middot; 758 protocols at &ge;$5M TVL &middot; No network, no live prices</p>
+  </div>
+</header>
+
+<main>
+  <section class="stats" aria-label="Radar statistics">
+    <div class="stat"><span class="stat-num" id="stat-pre">342</span><span class="stat-label">pre-token protocols</span></div>
+    <div class="stat"><span class="stat-num" id="stat-watch">40</span><span class="stat-label">on the watchlist</span></div>
+    <div class="stat"><span class="stat-num" id="stat-tvl">$12.9B</span><span class="stat-label">watchlist TVL</span></div>
+    <div class="stat"><span class="stat-num" id="stat-ratio">0.21&times;</span><span class="stat-label">median mcap / TVL</span></div>
+  </section>
+
+  <section class="howto" aria-label="How this radar works">
+    <h2>How this radar works</h2>
+    <p class="formula">implied value = TVL &times; R<sub>category</sub> &times; G &times; A &times; B</p>
+    <ul>
+      <li><strong>R<sub>category</sub></strong> — median mcap/TVL of tokenized protocols in the same category, taken from this snapshot (global fallback 0.21&times;), pulled toward the global median when a category has few tokenized comparables, clamped 0.02&ndash;2.0.</li>
+      <li><strong>G</strong> — 7-day TVL growth, scaled to 0.85&ndash;1.25. <strong>A</strong> — age premium: the longer a protocol has run with no token on record, the more overdue it is (max 3 years).</li>
+      <li><strong>B</strong> — breadth: more chains, slightly higher value. No protocol name is hardcoded; every number comes from the snapshot.</li>
+      <li><strong>Launched vs pre-token:</strong> protocols whose token already trades are <em>not</em> on the board. They sit below in the &ldquo;Already launched&rdquo; reference table with their real market caps.</li>
+    </ul>
+  </section>
+
+  <section class="controls" aria-label="Board controls">
+    <label class="ctl ctl-search">Search
+      <input id="q" type="search" placeholder="Protocol or slug&hellip;" autocomplete="off">
+    </label>
+    <label class="ctl">Category
+      <select id="cat"><option value="">All categories</option></select>
+    </label>
+    <label class="ctl">Chain
+      <select id="chain"><option value="">All chains</option></select>
+    </label>
+    <label class="ctl ctl-slider"><span>Min TVL: <output id="tvl-out">$5M</output></span>
+      <input id="tvl" type="range" min="0" max="100" value="0" step="1">
+    </label>
+    <label class="ctl">Sort by
+      <select id="sort">
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="chg">7-day change</option>
+        <option value="age">Age</option>
+      </select>
+    </label>
+    <label class="check"><input id="watch-only" type="checkbox"> Watchlist only</label>
+    <label class="check"><input id="early-only" type="checkbox"> Early finds (&lt;$50M)</label>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+
+  <section class="table-wrap">
+    <table id="board">
+      <thead>
+        <tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Age</th><th>Implied value</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="launched" aria-label="Already launched">
+    <h2>Already launched <span class="muted">&mdash; reference, not the board</span></h2>
+    <p>These protocols already trade a token, so they cannot be farmed for a launch.
+    Their real market caps are the yardstick the model is calibrated against
+    (top 20 by market cap).</p>
+    <table id="launched-table">
+      <thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th><th>mcap / TVL</th></tr></thead>
+      <tbody id="launched-rows"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Implied values are this entry&rsquo;s claim, not make.fun&rsquo;s. Data: DefiLlama
+    snapshot of 14 Nov 2026. &ldquo;Records no token&rdquo; means the snapshot lists no
+    market cap for the protocol. Farm steps are general guidance, not financial advice.</p>
+  </footer>
+</main>
+
+<aside id="drawer" aria-label="Protocol detail" hidden>
+  <button id="drawer-close" aria-label="Close detail">&times;</button>
+  <div id="drawer-body"></div>
+</aside>
+<div id="scrim" hidden></div>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
